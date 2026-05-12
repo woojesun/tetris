@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>테트리스 - 소개</title>
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <!-- APP BAR -->
+  <header class="app-bar">
+    <span class="app-bar-title">TETRIS</span>
+    <div class="app-bar-right">
+      <div id="app-bar-actions"></div>
+      <a href="index.html" class="app-bar-btn ripple">게임 시작</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-chip">클래식 퍼즐 게임</div>
+    <h1>블록을 쌓고<br><span>줄을 지워라</span></h1>
+    <p class="hero-sub">
+      브라우저에서 바로 즐기는 테트리스.<br>
+      회원가입 후 플레이하면 기록이 저장됩니다.
+    </p>
+    <div class="hero-actions">
+      <a href="index.html" class="btn-contained ripple">지금 플레이하기</a>
+      <a href="#leaderboard" class="btn-outlined ripple">랭킹 보기</a>
+    </div>
+    <div class="preview-wrapper">
+      <canvas id="preview-canvas" width="200" height="300"></canvas>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="section">
+    <p class="section-eyebrow">특징</p>
+    <h2 class="section-title">이 테트리스의 특징</h2>
+    <p class="section-sub">복잡한 설정 없이 핵심에만 집중한 깔끔한 테트리스입니다.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎮</div>
+        <h3>즉시 실행</h3>
+        <p>HTML 파일 하나로 동작. 별도 설치가 필요 없습니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>기록 저장</h3>
+        <p>이메일로 가입하면 플레이할 때마다 점수가 자동으로 저장됩니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>레벨 시스템</h3>
+        <p>10줄을 지울 때마다 레벨이 오르고 낙하 속도가 빨라집니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👻</div>
+        <h3>고스트 피스</h3>
+        <p>블록이 떨어질 위치를 반투명하게 미리 보여줘 정확한 조작을 도와줍니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO PLAY -->
+  <section class="howto-section" id="howto">
+    <div class="section">
+      <p class="section-eyebrow">게임 방법</p>
+      <h2 class="section-title">조작법</h2>
+      <p class="section-sub">키보드 방향키만으로 모든 블록을 조작할 수 있습니다.</p>
+      <div class="controls-grid">
+        <div class="control-item">
+          <span class="key">←</span>
+          <div class="control-desc">
+            <h4>왼쪽 이동</h4>
+            <p>블록을 왼쪽으로 한 칸 이동</p>
+          </div>
+        </div>
+        <div class="control-item">
+          <span class="key">→</span>
+          <div class="control-desc">
+            <h4>오른쪽 이동</h4>
+            <p>블록을 오른쪽으로 한 칸 이동</p>
+          </div>
+        </div>
+        <div class="control-item">
+          <span class="key">↑</span>
+          <div class="control-desc">
+            <h4>회전</h4>
+            <p>블록을 시계 방향으로 90° 회전</p>
+          </div>
+        </div>
+        <div class="control-item">
+          <span class="key">↓</span>
+          <div class="control-desc">
+            <h4>소프트 드롭</h4>
+            <p>블록을 한 칸 아래로 빠르게 내림</p>
+          </div>
+        </div>
+        <div class="control-item">
+          <span class="key">Space</span>
+          <div class="control-desc">
+            <h4>하드 드롭</h4>
+            <p>블록을 즉시 바닥까지 낙하</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCORING -->
+  <section class="section">
+    <p class="section-eyebrow">점수 시스템</p>
+    <h2 class="section-title">줄을 많이 지울수록 고득점</h2>
+    <p class="section-sub">한 번에 여러 줄을 지우면 더 높은 점수를 받습니다. 모든 점수는 현재 레벨 배수가 곱해집니다.</p>
+    <div class="table-wrapper">
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>지운 줄 수</th>
+            <th>기본 점수</th>
+            <th>레벨 적용</th>
+            <th>난이도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1줄 (Single)</td>
+            <td>100점</td>
+            <td>100 × 레벨</td>
+            <td><span class="chip chip-green">쉬움</span></td>
+          </tr>
+          <tr>
+            <td>2줄 (Double)</td>
+            <td>300점</td>
+            <td>300 × 레벨</td>
+            <td><span class="chip chip-blue">보통</span></td>
+          </tr>
+          <tr>
+            <td>3줄 (Triple)</td>
+            <td>500점</td>
+            <td>500 × 레벨</td>
+            <td><span class="chip chip-red">어려움</span></td>
+          </tr>
+          <tr>
+            <td>4줄 (Tetris!)</td>
+            <td>800점</td>
+            <td>800 × 레벨</td>
+            <td><span class="chip chip-amber">최고</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="section" id="leaderboard">
+    <p class="section-eyebrow">명예의 전당</p>
+    <h2 class="section-title">전체 최고 기록</h2>
+    <p class="section-sub">로그인 후 게임을 플레이하면 점수가 자동으로 저장됩니다. 최고 점수 상위 10명의 기록입니다.</p>
+    <div class="table-wrapper">
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>순위</th>
+            <th>플레이어</th>
+            <th>점수</th>
+            <th>레벨 · 줄</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <tr><td colspan="4" class="lb-state">불러오는 중...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <h2>준비됐나요?</h2>
+    <p>지금 바로 게임을 시작해 최고 점수에 도전하세요.</p>
+    <a href="index.html" class="btn-cta ripple">게임 시작하기 →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2026 Tetris MVP &nbsp;·&nbsp; woojesun
+  </footer>
+
+  <!-- AUTH MODAL -->
+  <div id="auth-modal" class="auth-modal-backdrop" style="display:none;">
+    <div class="auth-modal-card">
+      <button id="modal-close" class="modal-close" type="button">✕</button>
+      <h2 id="modal-title" class="modal-title">로그인</h2>
+
+      <form id="auth-form" autocomplete="off" novalidate>
+        <div class="form-field">
+          <label for="auth-email">이메일</label>
+          <input id="auth-email" type="email" placeholder="example@email.com" required>
+        </div>
+        <div id="username-field" class="form-field" style="display:none;">
+          <label for="auth-username">닉네임</label>
+          <input id="auth-username" type="text" placeholder="2~20자 (게임 내 표시 이름)">
+        </div>
+        <div class="form-field">
+          <label for="auth-password">비밀번호</label>
+          <input id="auth-password" type="password" placeholder="4자 이상" required>
+        </div>
+        <p id="auth-error" class="auth-error"></p>
+        <button id="auth-submit" type="submit" class="auth-submit-btn">로그인</button>
+      </form>
+
+      <button id="modal-switch" class="modal-switch" type="button">
+        계정이 없으신가요? <b>회원가입</b>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth-modal.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
